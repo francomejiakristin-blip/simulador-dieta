@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de dieta equilibrada</title>
+<style>
+:root{--blue:#176b87;--pale:#eaf7fb;--green:#3d8b68;--ink:#193746}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#e8f7fb,#f8fbf5);color:var(--ink);padding:22px}
+main{max-width:850px;margin:auto;background:white;border-radius:22px;overflow:hidden;box-shadow:0 10px 35px #16445a20}
+header{padding:30px;background:linear-gradient(120deg,#176b87,#4b9c9a);color:white}
+h1{margin:0 0 8px;font-size:clamp(25px,5vw,36px)}header p{margin:0;line-height:1.5}
+section{padding:24px;border-bottom:1px solid #e6eef0}
+h2{font-size:21px;margin:0 0 15px;color:#176b87}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:block;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #b8cdd4;border-radius:10px;font-size:16px}
+button{background:#176b87;color:white;border:0;border-radius:12px;padding:14px 20px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:16px}
+button:hover{background:#10546b}
+.note{background:#fff7e6;border-left:4px solid #e3ad43;padding:13px;border-radius:8px;line-height:1.5}
+.result{display:none}.meal{display:grid;grid-template-columns:95px 1fr;gap:15px;align-items:center;margin:15px 0;padding:13px;background:#f2f9fa;border-radius:13px}
+.meal .emoji{font-size:42px;text-align:center}.meal h3{margin:0 0 6px;color:#176b87}.meal p{margin:0;line-height:1.45}
+footer{padding:20px;color:#55717b;font-size:13px;line-height:1.5}
+.pill{display:inline-block;background:#e6f5ed;color:#26734e;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}
+@media(max-width:480px){body{padding:10px}.meal{grid-template-columns:65px 1fr}.meal .emoji{font-size:32px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>🥗 Simulador de dieta equilibrada</h1>
+<p>Una guía educativa para adolescentes de 15 años que desean cuidar sus huesos y músculos mediante una alimentación variada.</p>
+</header>
+<section>
+<h2>1. Ingresa tus datos</h2>
+<div class="grid">
+<div><label for="edad">Edad</label><input id="edad" type="number" value="15" min="15" max="15" readonly></div>
+<div><label for="peso">Peso (kg)</label><input id="peso" type="number" min="1" max="250" placeholder="Ej. 50"></div>
+<div><label for="talla">Talla (cm)</label><input id="talla" type="number" min="50" max="230" placeholder="Ej. 160"></div>
+<div><label for="actividad">Actividad física</label><select id="actividad"><option>Suave</option><option selected>Moderada</option><option>Frecuente</option></select></div>
+</div>
+<p class="note">El peso y la talla se registran como datos de referencia. En adolescentes no se usan por sí solos para indicar dietas, restringir alimentos ni establecer un peso ideal.</p>
+<button onclick="generar()">Ver mi ejemplo de menú</button>
+</section>
+<section class="result" id="resultado">
+<span class="pill">Menú educativo de ejemplo</span>
+<h2 style="margin-top:12px">2. Tu día de alimentación equilibrada</h2>
+<div id="datos"></div>
+<div class="meal"><div class="emoji">🥛🍌</div><div><h3>Desayuno</h3><p>Avena preparada con leche, plátano y un huevo. Aporta energía, calcio y proteínas.</p></div></div>
+<div class="meal"><div class="emoji">🍗🥗</div><div><h3>Almuerzo</h3><p>Pollo, pescado o menestras; arroz o papa; y ensalada variada. Aporta proteínas, hierro y otros nutrientes.</p></div></div>
+<div class="meal"><div class="emoji">🍓🥣</div><div><h3>Merienda</h3><p>Yogur natural con fruta o un pan con queso. Aporta calcio y energía.</p></div></div>
+<div class="meal"><div class="emoji">🐟🍠</div><div><h3>Cena</h3><p>Pescado, huevo o menestras con camote o quinua y verduras cocidas.</p></div></div>
+<h2>3. Nutrientes que ayudan</h2>
+<div class="grid">
+<div class="meal"><div class="emoji">🧀</div><div><h3>Calcio</h3><p>Contribuye a mantener huesos y dientes fuertes.</p></div></div>
+<div class="meal"><div class="emoji">🥚</div><div><h3>Proteínas</h3><p>Ayudan al crecimiento y mantenimiento de los músculos.</p></div></div>
+<div class="meal"><div class="emoji">☀️</div><div><h3>Vitamina D</h3><p>Ayuda al cuerpo a absorber el calcio.</p></div></div>
+<div class="meal"><div class="emoji">🥬</div><div><h3>Hierro y vitaminas</h3><p>Participan en el transporte de oxígeno y otras funciones del cuerpo.</p></div></div>
+</div>
+<p class="note">Recuerda: come variado, toma agua durante el día, duerme lo suficiente y disfruta de actividad física adecuada. Las porciones y necesidades cambian según cada adolescente.</p>
+</section>
+<footer>Herramienta escolar con fines educativos. No reemplaza la orientación de un nutricionista o profesional de salud. No calcula calorías, IMC ni dietas para bajar o subir de peso.</footer>
+</main>
+<script>
+function generar(){
+ const p=document.getElementById('peso').value, t=document.getElementById('talla').value;
+ if(!p||!t||Number(p)<=0||Number(t)<=0){alert('Ingresa un peso y una talla válidos para continuar.');return;}
+ document.getElementById('datos').innerHTML='<p><b>Edad:</b> 15 años &nbsp; <b>Peso registrado:</b> '+p+' kg &nbsp; <b>Talla registrada:</b> '+t+' cm &nbsp; <b>Actividad:</b> '+document.getElementById('actividad').value+'.</p><p>Con estos datos se muestra un ejemplo general de menú equilibrado, no una dieta personalizada.</p>';
+ document.getElementById('resultado').style.display='block';
+ document.getElementById('resultado').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
